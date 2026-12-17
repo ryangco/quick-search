@@ -1,8 +1,10 @@
 package com.tk.quicksearch.app.navigation
 
 import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
+import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.content.ContextWrapper
 import android.os.Handler
 import android.os.Looper
 import com.tk.quicksearch.R
@@ -80,6 +82,7 @@ class NavigationHandler(
             appInfo = appInfo,
             launchContext = launchContext,
             launchAdjacent = false,
+            popupView = false,
             clearSearchSurfaceAfterLaunch = true,
         )
     }
@@ -92,6 +95,20 @@ class NavigationHandler(
             appInfo = appInfo,
             launchContext = launchContext,
             launchAdjacent = true,
+            popupView = false,
+            clearSearchSurfaceAfterLaunch = false,
+        )
+    }
+
+    fun launchAppInPopupView(
+        appInfo: AppInfo,
+        launchContext: Context,
+    ) {
+        launchApp(
+            appInfo = appInfo,
+            launchContext = launchContext,
+            launchAdjacent = false,
+            popupView = true,
             clearSearchSurfaceAfterLaunch = false,
         )
     }
@@ -100,6 +117,7 @@ class NavigationHandler(
         appInfo: AppInfo,
         launchContext: Context,
         launchAdjacent: Boolean,
+        popupView: Boolean,
         clearSearchSurfaceAfterLaunch: Boolean,
     ) {
         if (!appInfo.hasLaunchIntent) {
@@ -109,7 +127,12 @@ class NavigationHandler(
             return
         }
 
-        IntentHelpers.launchApp(launchContext, appInfo, launchAdjacent) { stringResId, formatArg ->
+        // Quick Search is the focused task here, so a split or pop-up would pair with it and stay
+        // on top. Sending it to back first lets the app underneath (e.g. Termux) be the partner.
+        if (launchAdjacent || popupView) {
+            launchContext.findActivity()?.moveTaskToBack(true)
+        }
+        IntentHelpers.launchApp(launchContext, appInfo, launchAdjacent, popupView) { stringResId, formatArg ->
             showToastCallback(stringResId, formatArg)
         }
         userPreferences.incrementAppLaunchCount(appInfo.packageName, appInfo.userHandleId)
@@ -329,3 +352,10 @@ class NavigationHandler(
         }
     }
 }
+
+private tailrec fun Context.findActivity(): Activity? =
+    when (this) {
+        is Activity -> this
+        is ContextWrapper -> baseContext.findActivity()
+        else -> null
+    }

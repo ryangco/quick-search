@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,6 +80,9 @@ import kotlinx.coroutines.withContext
 
 private val ShortcutGridIconSize = 24.dp
 private const val AppUnlockCredentialHoldMillis = 4_000L
+
+/** Opens an app as a Samsung pop-up. Null where pop-up view is unavailable, which hides the menu item. */
+val LocalAppPopupViewLauncher = staticCompositionLocalOf<((AppInfo) -> Unit)?> { null }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -222,6 +226,7 @@ private fun AppItemDropdownMenuExpanded(
     val authenticate = LocalAppLockAuthenticator.current
     val authenticateWithDeviceCredential = LocalAppLockCredentialAuthenticator.current
     val customizationRemover = LocalItemCustomizationRemover.current
+    val popupViewLauncher = LocalAppPopupViewLauncher.current
     // Removing keeps the menu open, so the menu tracks it until it's next opened.
     var triggerRemoved by remember { mutableStateOf(false) }
     var nicknameRemoved by remember { mutableStateOf(false) }
@@ -378,6 +383,13 @@ private fun AppItemDropdownMenuExpanded(
                 label = stringResource(R.string.action_open_in_split_screen),
                 icon = { Icon(imageVector = MaterialSymbols.HorizontalSplit, contentDescription = null) },
                 onClick = { onDismiss(); onOpenInSplitScreen() },
+            ))
+        }
+        if (isOtherLaunchableApp && appInfo.userHandleId == null && popupViewLauncher != null) {
+            add(ItemMenuRow(
+                label = stringResource(R.string.action_open_in_popup_view),
+                icon = { Icon(imageVector = MaterialSymbols.Layers, contentDescription = null) },
+                onClick = { onDismiss(); popupViewLauncher(appInfo) },
             ))
         }
         if (!isCurrentApp) {

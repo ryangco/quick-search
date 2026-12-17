@@ -107,6 +107,7 @@
     <string name="action_more_search_history">Xem thêm lịch sử</string>
     <string name="action_open">Mở</string>
     <string name="action_open_in_split_screen">Chia màn hình</string>
+    <string name="action_open_in_popup_view">Chế độ cửa sổ bật lên</string>
     <string name="action_open_folder">Mở thư mục</string>
     <string name="action_open_keyboard">Mở bàn phím</string>
     <string name="action_open_settings">Mở cài đặt</string>

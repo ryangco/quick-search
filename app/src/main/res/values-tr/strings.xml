@@ -107,6 +107,7 @@
     <string name="action_more_search_history">Daha fazla geçmiş</string>
     <string name="action_open">Aç</string>
     <string name="action_open_in_split_screen">Bölünmüş ekran</string>
+    <string name="action_open_in_popup_view">Açılır pencere</string>
     <string name="action_open_folder">Klasörü aç</string>
     <string name="action_open_keyboard">Klavyeyi aç</string>
     <string name="action_open_settings">Ayarları aç</string>

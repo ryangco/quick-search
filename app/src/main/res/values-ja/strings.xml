@@ -106,6 +106,7 @@
     <string name="action_more_search_history">その他の履歴</string>
     <string name="action_open">開く</string>
     <string name="action_open_in_split_screen">分割画面</string>
+    <string name="action_open_in_popup_view">ポップアップ表示</string>
     <string name="action_open_folder">フォルダを開く</string>
     <string name="action_open_keyboard">キーボードを開く</string>
     <string name="action_open_settings">設定を開く</string>

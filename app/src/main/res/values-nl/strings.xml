@@ -106,6 +106,7 @@
     <string name="action_more_search_history">Meer geschiedenis</string>
     <string name="action_open">Openen</string>
     <string name="action_open_in_split_screen">Gesplitst scherm</string>
+    <string name="action_open_in_popup_view">Pop-upweergave</string>
     <string name="action_open_folder">Map openen</string>
     <string name="action_open_keyboard">Toetsenbord openen</string>
     <string name="action_open_settings">Instellingen openen</string>

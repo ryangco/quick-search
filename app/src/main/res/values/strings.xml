@@ -120,6 +120,7 @@
     <string name="action_more_search_history">More History</string>
     <string name="action_open">Open</string>
     <string name="action_open_in_split_screen">Split Screen</string>
+    <string name="action_open_in_popup_view">Pop-up View</string>
     <string name="action_open_folder">Open Folder</string>
     <string name="action_open_keyboard">Open Keyboard</string>
     <string name="action_open_settings">Open settings</string>

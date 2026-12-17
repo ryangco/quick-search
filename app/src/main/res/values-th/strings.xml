@@ -100,6 +100,7 @@
     <string name="action_more_search_history">ประวัติเพิ่มเติม</string>
     <string name="action_open">เปิด</string>
     <string name="action_open_in_split_screen">แยกหน้าจอ</string>
+    <string name="action_open_in_popup_view">มุมมองป๊อปอัป</string>
     <string name="action_open_folder">เปิดโฟลเดอร์</string>
     <string name="action_open_keyboard">เปิดแป้นพิมพ์</string>
     <string name="action_open_settings">เปิดการตั้งค่า</string>

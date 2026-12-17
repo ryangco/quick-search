@@ -20,6 +20,7 @@ internal object AppLaunchingIntents {
         context: Context,
         appInfo: AppInfo,
         launchAdjacent: Boolean = false,
+        popupView: Boolean = false,
         onShowToast: ((Int, String?) -> Unit)? = null,
     ) {
         if (appInfo.userHandleId != null) {
@@ -53,7 +54,8 @@ internal object AppLaunchingIntents {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
                 if (launchAdjacent) addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
             }
-        runCatching { context.startActivity(launchIntent.applyLaunchFlags()) }
+        val popupOptions = if (popupView) PopupViewLaunch.optionsBundle() else null
+        runCatching { context.startActivity(launchIntent.applyLaunchFlags(), popupOptions) }
             .recoverCatching { throwable ->
                 // Apps with switchable launcher icons (e.g. Duolingo) enable and disable
                 // activity-aliases, so a cached component can disappear before the catalog
@@ -63,7 +65,7 @@ internal object AppLaunchingIntents {
                         componentIntent != null && it.component != componentIntent.component
                     } ?: throw throwable
                 Log.w(TAG, "Cached component for ${appInfo.packageName} failed; using launch intent", throwable)
-                context.startActivity(fallbackIntent.applyLaunchFlags())
+                context.startActivity(fallbackIntent.applyLaunchFlags(), popupOptions)
             }
             .onFailure { throwable ->
                 Log.w(TAG, "Failed to launch ${appInfo.packageName}", throwable)

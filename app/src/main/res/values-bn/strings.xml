@@ -107,6 +107,7 @@
     <string name="action_more_search_history">আরও ইতিহাস</string>
     <string name="action_open">খুলুন</string>
     <string name="action_open_in_split_screen">স্প্লিট স্ক্রিন</string>
+    <string name="action_open_in_popup_view">পপ-আপ ভিউ</string>
     <string name="action_open_folder">ফোল্ডার খুলুন</string>
     <string name="action_open_keyboard">কীবোর্ড খুলুন</string>
     <string name="action_open_settings">সেটিংস খুলুন</string>

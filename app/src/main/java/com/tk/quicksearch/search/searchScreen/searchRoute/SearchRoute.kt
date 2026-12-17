@@ -69,6 +69,8 @@ import com.tk.quicksearch.tools.aiTools.DictionaryIntentParser
 import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
 import com.tk.quicksearch.search.apps.LocalAllAppsDrawerController
+import com.tk.quicksearch.search.apps.LocalAppPopupViewLauncher
+import com.tk.quicksearch.search.core.intentHelpers.PopupViewLaunch
 import com.tk.quicksearch.search.apps.appLock.LocalAppLockAuthenticator
 import com.tk.quicksearch.search.apps.appLock.LocalAppLockCredentialAuthenticator
 import com.tk.quicksearch.search.apps.speedBump.SpeedBump
@@ -374,11 +376,23 @@ fun SearchRoute(
     val openSearchTargetAlternate: (String, SearchTarget) -> Unit =
         remember(viewModel) { { query, target -> viewModel.openSearchTargetAlternate(query, target) } }
     val inlineControls = rememberAppSettingInlineControls(viewModel)
+    val popupViewLauncher = remember(viewModel, context, runAfterAppUnlock) {
+        if (PopupViewLaunch.isSupported) {
+            { app: com.tk.quicksearch.search.models.AppInfo ->
+                runAfterAppUnlock(app.packageName, app.appName) {
+                    viewModel.launchAppInPopupView(app, context)
+                }
+            }
+        } else {
+            null
+        }
+    }
     Box(modifier = containerModifier) {
         CompositionLocalProvider(
             LocalHomeHorizontalSwipeHandler provides handleHomeHorizontalSwipe,
             LocalAllAppsDrawerController provides gestures.allAppsDrawer,
             LocalItemCustomizationRemover provides itemCustomizationRemover,
+            LocalAppPopupViewLauncher provides popupViewLauncher,
             LocalAppLockAuthenticator provides requestBiometricAuthentication,
             LocalAppLockCredentialAuthenticator provides requestDeviceCredentialAuthentication,
             LocalOpenAppSettingDestination provides onOpenAppSettingDestination,

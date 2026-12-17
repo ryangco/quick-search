@@ -107,6 +107,7 @@
     <string name="action_more_search_history">مزید سرگزشت</string>
     <string name="action_open">کھولیں</string>
     <string name="action_open_in_split_screen">تقسیم شدہ اسکرین</string>
+    <string name="action_open_in_popup_view">پاپ اپ ویو</string>
     <string name="action_open_folder">فولڈر کھولیں</string>
     <string name="action_open_keyboard">کی بورڈ کھولیں</string>
     <string name="action_open_settings">ترتیبات کھولیں</string>

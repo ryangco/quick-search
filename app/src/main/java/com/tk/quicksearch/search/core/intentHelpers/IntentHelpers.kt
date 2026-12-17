@@ -42,9 +42,10 @@ object IntentHelpers {
         context: Context,
         appInfo: AppInfo,
         launchAdjacent: Boolean = false,
+        popupView: Boolean = false,
         onShowToast: ((Int, String?) -> Unit)? = null,
     ) {
-        AppLaunchingIntents.launchApp(context, appInfo, launchAdjacent, onShowToast)
+        AppLaunchingIntents.launchApp(context, appInfo, launchAdjacent, popupView, onShowToast)
     }
 
     /** Requests uninstall for an app. */
